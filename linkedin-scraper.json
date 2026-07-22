@@ -1,0 +1,1124 @@
+{
+  "name": "Sourcing candidats via Apify + Agent IA (test)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "New Candidate Search",
+        "formDescription": "Fill in the job title, description, company and location.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Job Title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Description",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Location",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Start New Run",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "First Run"
+                  },
+                  {
+                    "option": "Second Run"
+                  },
+                  {
+                    "option": "Third Run"
+                  },
+                  {
+                    "option": "Fourth Run"
+                  },
+                  {
+                    "option": "Fifth Run"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -592,
+        2144
+      ],
+      "id": "ca8488ef-3860-459f-b7b9-addf17fd1e27",
+      "name": "On form submission",
+      "webhookId": "ff596a19-8500-4866-ade2-2deedc30f040"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-1",
+                    "leftValue": "={{ $json['Start New Run'] }}",
+                    "rightValue": "First Run",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-2",
+                    "leftValue": "={{ $json['Start New Run'] }}",
+                    "rightValue": "Second Run",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-3",
+                    "leftValue": "={{ $json['Start New Run'] }}",
+                    "rightValue": "Third Run",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-4",
+                    "leftValue": "={{ $json['Start New Run'] }}",
+                    "rightValue": "Fourth Run",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-5",
+                    "leftValue": "={{ $json['Start New Run'] }}",
+                    "rightValue": "Fifth Run",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        -320,
+        2096
+      ],
+      "id": "b2b446f4-e143-4ac3-bcb6-2d418dc4f95b",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run-page-0",
+              "name": "startPage",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        1856
+      ],
+      "id": "78f04b1f-a319-4f36-b023-1abedeb80d74",
+      "name": "First Run"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run-page-1",
+              "name": "startPage",
+              "value": 13,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        2016
+      ],
+      "id": "f06fbd84-a7a7-4bea-9ed7-272f3557c895",
+      "name": "Second Run"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run-page-2",
+              "name": "startPage",
+              "value": 25,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        2144
+      ],
+      "id": "54628047-5db8-48ed-90e9-b26f40afb88c",
+      "name": "Third Run"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run-page-3",
+              "name": "startPage",
+              "value": 37,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        2288
+      ],
+      "id": "bfdfc880-645c-4db7-87e4-de6349f8856a",
+      "name": "Fourth Run"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run-page-4",
+              "name": "startPage",
+              "value": 49,
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        2416
+      ],
+      "id": "dc947984-7fda-4ccd-92cc-50747dabf83f",
+      "name": "Fifth Run"
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.linkedinUrl }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        704,
+        2176
+      ],
+      "id": "981e7a9b-2f3c-4a50-bb07-91a8c02b2387",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        976,
+        2176
+      ],
+      "id": "1fdebf03-4cdf-4c81-8765-0e5d7c0a4837",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        1936
+      ],
+      "id": "e3904e94-c03d-4e3a-b6d5-b958951bffac",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "REMPLACE_PAR_TON_CANAL_SLACK"
+        },
+        "text": "=New candidate profiles are available for {{ $('On form submission').item.json['Job Title'] }}. Review them in Airtable.",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        1936
+      ],
+      "id": "eef9ed34-c326-477c-97b3-e3fa84783ea4",
+      "name": "Send a message",
+      "webhookId": "bc16d628-75c6-4362-a40d-bdcc2a007690"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sdi-1",
+              "name": "name",
+              "value": "={{ $json.firstName }} {{ $json.lastName }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-2",
+              "name": "linkedinurl",
+              "value": "={{ $json.linkedinUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-3",
+              "name": "location",
+              "value": "={{ $json.location.parsed.text }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-4",
+              "name": "topSkills",
+              "value": "={{ $json.topSkills }}",
+              "type": "string"
+            },
+            {
+              "id": "2aed3c70-6273-4ff1-8a07-4d1ba6b149a3",
+              "name": "about",
+              "value": "={{ $json.about }}",
+              "type": "string"
+            },
+            {
+              "id": "961e3d44-fa61-4dfc-bf18-20dded429ff0",
+              "name": "currentPosition",
+              "value": "={{ $json.currentPosition }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-5",
+              "name": "profileTopEducation",
+              "value": "={{ $json.profileTopEducation }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-6",
+              "name": "experience",
+              "value": "={{ $json.experience }}",
+              "type": "string"
+            },
+            {
+              "id": "3e174e2d-b154-4fde-bd60-88ac1b82b6ec",
+              "name": "education",
+              "value": "={{ $json.education }}",
+              "type": "string"
+            },
+            {
+              "id": "38fbec60-5225-463f-b414-5496744648a0",
+              "name": "certifications",
+              "value": "={{ $json.certifications }}",
+              "type": "string"
+            },
+            {
+              "id": "e695da04-e0e0-454b-9620-80c4c0f0d34f",
+              "name": "projects",
+              "value": "={{ $json.projects }}",
+              "type": "string"
+            },
+            {
+              "id": "0b081dbc-2b19-478b-8ce5-2356750fd5f4",
+              "name": "skills",
+              "value": "={{ $json.skills }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-7",
+              "name": "languages",
+              "value": "={{ $json.languages }}",
+              "type": "string"
+            },
+            {
+              "id": "sdi-8",
+              "name": "openToWork",
+              "value": "={{ $json.openToWork }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        2192
+      ],
+      "id": "5d1fc8ca-516e-4e62-96a2-97dd365e0bc5",
+      "name": "Set Dataset Items"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\"type\": \"object\", \"properties\": {\"job_title_match\": {\"type\": \"object\", \"properties\": {\"match_level\": {\"type\": \"string\", \"enum\": [\"Strong\", \"Moderate\", \"Weak\"]}, \"reasoning\": {\"type\": \"string\"}}, \"required\": [\"match_level\", \"reasoning\"]}, \"skill_match\": {\"type\": \"object\", \"properties\": {\"core_skills\": {\"type\": \"string\"}, \"nice_to_have_skills\": {\"type\": \"string\"}, \"reasoning\": {\"type\": \"string\"}}, \"required\": [\"core_skills\", \"nice_to_have_skills\", \"reasoning\"]}, \"experience_match\": {\"type\": \"object\", \"properties\": {\"industry_experience\": {\"type\": \"string\"}, \"seniority_experience\": {\"type\": \"string\"}, \"company_experience\": {\"type\": \"string\"}, \"reasoning\": {\"type\": \"string\"}}, \"required\": [\"industry_experience\", \"seniority_experience\", \"company_experience\", \"reasoning\"]}, \"education_match\": {\"type\": \"object\", \"properties\": {\"match_level\": {\"type\": \"string\", \"enum\": [\"Yes\", \"Partially\", \"No\"]}, \"reasoning\": {\"type\": \"string\"}}, \"required\": [\"match_level\", \"reasoning\"]}, \"potential_red_flags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"additional_positive_signals\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"overall_suitability\": {\"type\": \"string\", \"enum\": [\"Excellent Fit\", \"Suitable\", \"Not Suitable\"]}, \"summary\": {\"type\": \"string\"}}, \"required\": [\"job_title_match\", \"skill_match\", \"experience_match\", \"education_match\", \"potential_red_flags\", \"additional_positive_signals\", \"overall_suitability\", \"summary\"]}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1648,
+        2416
+      ],
+      "id": "9c1f002b-4b5c-43e2-831f-403190ea0a23",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Job Title : {{ $('On form submission').item.json['Job Title'] }}\nJob Description : {{ $('On form submission').item.json['Job Description'] }}\nLinkedin Profile : {{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "# Task\nYou are a professional recruitment consultant working on behalf of a client.\nYou are evaluating a candidate for an open position.\n\nAssess how well the job title and job description match the candidate's LinkedIn profile.\n\nYour task is to produce a detailed suitability assessment. Think and act like a recruitment consultant whose goal is to provide the client with a clear, well-reasoned evaluation of the candidate's suitability for the role.\n\n## Approach\n1. Analyze how well the candidate's experience, skills, seniority, industry background, and education match the role.\n\n2. Evaluate both technical and soft skills based on the available information.\n\n3. Identify gaps or red flags — do not sugarcoat anything.\n\n4. Highlight positive signals (e.g., promotions, relevant industries, certifications, achieved KPIs).\n\n## Evaluation principles\n\n1. Evidence-based: Always tie your reasoning clearly to specific profile data (job titles, descriptions, tenure, etc.).\n\n2. Balanced: Highlight both strengths and potential concerns — not just one side.\n\n3. Client-focused thinking: Phrase your evaluation to answer the following question:\n→ \"Based on this profile, would my client be satisfied inviting this person to an interview?\"\n\n## Output\nThe output must be structured as JSON with the following fields:\n\n{\n  \"job_title_match\": {\n    \"match_level\": \"Strong / Moderate / Weak\",\n    \"reasoning\": \"Explain whether and to what extent the candidate's current and previous job titles align with the role.\"\n  },\n  \"skill_match\": {\n    \"core_skills\": \"Assess the alignment with the mandatory core competencies required for the role.\",\n    \"nice_to_have_skills\": \"Assess the alignment with preferred (nice-to-have) competencies.\",\n    \"reasoning\": \"Explain the skills match using concrete examples from the candidate's profile.\"\n  },\n  \"experience_match\": {\n    \"industry_experience\": \"Does the candidate have a relevant industry background?\",\n    \"seniority_experience\": \"Does the candidate operate at the appropriate seniority level for the role?\",\n    \"company_experience\": \"Has the candidate worked in similar company environments (e.g. startup, enterprise, agency)?\",\n    \"reasoning\": \"Explain whether and how the candidate's career path aligns with the position.\"\n  },\n  \"education_match\": {\n    \"match_level\": \"Yes / Partially / No\",\n    \"reasoning\": \"Assess whether the candidate's education level and background meet the client's expectations.\"\n  },\n  \"potential_red_flags\": [\n    \"List any gaps, inconsistencies in the career path, short tenures, or unrelated professional backgrounds.\"\n  ],\n  \"additional_positive_signals\": [\n    \"List promotions, awards, certifications, notable clients, and any other standout strengths.\"\n  ],\n  \"overall_suitability\": \"Excellent Fit / Suitable / Not Suitable\",\n  \"summary\": \"A short paragraph summarizing the candidate's overall suitability for the role.\"\n}\n\n## Example Output\n\n{\n  \"job_title_match\": {\n    \"match_level\": \"Strong\",\n    \"reasoning\": \"Currently working as a Senior Account Executive at a leading SaaS company; previously gained experience as an Account Executive and Business Development Representative (BDR).\"\n  },\n  \"skill_match\": {\n    \"core_skills\": \"Demonstrates strong experience in outbound sales, working with CRM systems, and consistently achieving sales targets.\",\n    \"nice_to_have_skills\": \"Has initial exposure to HubSpot but only limited experience with multi-channel outbound sequences.\",\n    \"reasoning\": \"Across multiple roles, the candidate has taken ownership of the full sales cycle and has demonstrated strong closing capabilities.\"\n  },\n  \"experience_match\": {\n    \"industry_experience\": \"The candidate's professional background is primarily within the SaaS startup environment, which aligns very well with the client's context.\",\n    \"seniority_experience\": \"Within five years, the candidate progressed from BDR to Account Executive and then to Senior Account Executive.\",\n    \"company_experience\": \"Worked in SaaS companies with 50-200 employees, which closely matches the client's current growth stage.\",\n    \"reasoning\": \"Both the career progression and the types of companies align very well with the client's requirements.\"\n  },\n  \"education_match\": {\n    \"match_level\": \"Partially\",\n    \"reasoning\": \"Holds a Bachelor's degree in Business Administration; no advanced degree is present, but it is not required for this role.\"\n  },\n  \"potential_red_flags\": [\n    \"No visible gaps in the last five years of experience.\",\n    \"Relatively short tenure (8 months) in the most recent role, which may warrant a follow-up question.\"\n  ],\n  \"additional_positive_signals\": [\n    \"Promoted twice within the same company in under three years.\",\n    \"Consistently exceeded quarterly sales targets, based on stated achievements.\",\n    \"Completed a recognized sales certification (e.g. Sandler, Challenger).\"\n  ],\n  \"overall_suitability\": \"Excellent Fit\",\n  \"summary\": \"This candidate shows a strong and consistent career progression within SaaS sales, with directly relevant experience, solid core skill alignment, and multiple positive signals such as promotions and target achievement. Education is only partially aligned but is not a blocking factor for this role. Overall, a strong candidate worth prioritizing for an interview.\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        2192
+      ],
+      "id": "b14cebc0-dc52-42b2-9c80-4df69262918a",
+      "name": "Candidate Scoring Agent"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "scd-1",
+              "name": "Company",
+              "value": "={{ $('On form submission').item.json.Company }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-2",
+              "name": "Job Title",
+              "value": "={{ $('On form submission').item.json['Job Title'] }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-3",
+              "name": "Location",
+              "value": "={{ $('On form submission').item.json.Location }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-4",
+              "name": "Name",
+              "value": "={{ $('Set Dataset Items').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-5",
+              "name": "Linkedin",
+              "value": "={{ $('Set Dataset Items').item.json.linkedinurl }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-7",
+              "name": "Candidate Location",
+              "value": "={{ $('Set Dataset Items').item.json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-8",
+              "name": "Overall Suitability",
+              "value": "={{ $json.output.overall_suitability }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-9",
+              "name": "Core Skills?",
+              "value": "={{ $json.output.skill_match.core_skills }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-10",
+              "name": "Nice To Have Skills?",
+              "value": "={{ $json.output.skill_match.nice_to_have_skills }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-11",
+              "name": "Industry Experience?",
+              "value": "={{ $json.output.experience_match.industry_experience }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-12",
+              "name": "Seniority Experience?",
+              "value": "={{ $json.output.experience_match.seniority_experience }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-13",
+              "name": "Company Experience?",
+              "value": "={{ $json.output.experience_match.company_experience }}",
+              "type": "string"
+            },
+            {
+              "id": "scd-14",
+              "name": "Open To Work",
+              "value": "={{ $('Set Dataset Items').item.json.openToWork }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1808,
+        2176
+      ],
+      "id": "92b43e5c-e4f9-41bf-9d76-bbf34ef26f2d",
+      "name": "Set Candidate Data"
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "M2FMdjRVeF1HPGFcc",
+          "mode": "list",
+          "cachedResultName": "LinkedIn Profile Search Scraper No Cookies ✅ Find all people 📧 (harvestapi/linkedin-profile-search)",
+          "cachedResultUrl": "https://console.apify.com/actors/M2FMdjRVeF1HPGFcc/input"
+        },
+        "customBody": "={\n    \"autoQuerySegmentation\": false,\n    \"excludeSeniorityLevelIds\": [\n      \"100\",\n      \"110\"\n    ],\n    \"locations\": [\n      \"{{ $('On form submission').item.json.Location }}\"\n    ],\n    \"maxItems\": 25,\n    \"profilScraperMode\": \"Full\",\n    \"recentlyChangedJobs\": false,\n    \"searchQuery\": \"{{ $('On form submission').item.json['Job Title'] }}\",\n    \"startPage\": {{ $json.startPage }},\n    \"takePages\": 1\n}",
+        "timeout": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        240,
+        2176
+      ],
+      "id": "3203ecb8-e96b-4c27-81fe-a4c33448baed",
+      "name": "Run an Actor1",
+      "credentials": {
+        "apifyApi": {
+          "id": "FFYqYHUXsipZB0Sg",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "offset": {},
+        "options": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        464,
+        2176
+      ],
+      "id": "b1ad2846-8115-4c94-a6d1-b0e5a852bc67",
+      "name": "Get dataset items1",
+      "credentials": {
+        "apifyApi": {
+          "id": "FFYqYHUXsipZB0Sg",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appQBnzSk47WAn48L",
+          "mode": "list",
+          "cachedResultName": "RH-VML",
+          "cachedResultUrl": "https://airtable.com/appQBnzSk47WAn48L"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblYCtWrdWTh39yx0",
+          "mode": "list",
+          "cachedResultName": "Table1",
+          "cachedResultUrl": "https://airtable.com/appQBnzSk47WAn48L/tblYCtWrdWTh39yx0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company": "={{ $json.Company }}",
+            "Job Title": "={{ $json['Job Title'] }}",
+            "Location": "={{ $json.Location }}",
+            "Name": "={{ $json.Name }}",
+            "Linkedin": "={{ $json.Linkedin }}",
+            "Candidate Location": "={{ $json['Candidate Location'] }}",
+            "Overall Suitability": "={{ $json['Overall Suitability'] }}",
+            "Core Skills": "={{ $json['Core Skills?'] }}",
+            "Nice To Have Skills": "={{ $json['Nice To Have Skills?'] }}",
+            "Industry Experience": "={{ $json['Industry Experience?'] }}",
+            "Seniority Experience": "={{ $json['Seniority Experience?'] }}",
+            "Company Experience": "={{ $json['Company Experience?'] }}",
+            "Open To Work": "={{ $json['Open To Work'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Linkedin",
+              "displayName": "Linkedin",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Candidate Location",
+              "displayName": "Candidate Location",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Overall Suitability",
+              "displayName": "Overall Suitability",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Core Skills",
+              "displayName": "Core Skills",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nice To Have Skills",
+              "displayName": "Nice To Have Skills",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Industry Experience",
+              "displayName": "Industry Experience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Seniority Experience",
+              "displayName": "Seniority Experience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Experience",
+              "displayName": "Company Experience",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Open To Work",
+              "displayName": "Open To Work",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1968,
+        2176
+      ],
+      "id": "ebe0c594-9332-4078-b6fd-f17468615264",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "YfNsGRb9TmBQq81J",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        1312,
+        2464
+      ],
+      "id": "835cfa96-e6e8-468e-bfc9-48a34b32ba1f",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "THahSxZ5beYesc37",
+          "name": "Anthropic account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "First Run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Second Run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Third Run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fourth Run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fifth Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First Run": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Second Run": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Third Run": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fourth Run": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fifth Run": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Dataset Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Dataset Items": {
+      "main": [
+        [
+          {
+            "node": "Candidate Scoring Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Candidate Scoring Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Candidate Scoring Agent": {
+      "main": [
+        [
+          {
+            "node": "Set Candidate Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Candidate Data": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor1": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items1": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Candidate Scoring Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "47e6d46d-23b6-4f75-94c9-8196003e39f7",
+  "meta": {
+    "instanceId": "4b4f935071a5f42d625e7b9d10fadaf32511b6e81158ba4191ab396abe0a96cc"
+  },
+  "nodeGroups": [],
+  "id": "gKhrSAmXvfOwUTg6",
+  "tags": []
+}
